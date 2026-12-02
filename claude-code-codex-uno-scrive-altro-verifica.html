@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="it"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Code e Codex: uno scrive, l’altro verifica | CHILOFA.NET</title><meta name="description" content="Come usare Claude Code e Codex in ruoli distinti: piano, implementazione, revisione, test e decisione umana. Con un esempio Python riproducibile.">
+<link rel="canonical" href="https://chilofa.net/claude-code-codex-uno-scrive-altro-verifica.html"><meta property="og:type" content="article">
+<meta property="og:locale" content="it_IT"><meta property="og:site_name" content="CHILOFA.NET">
+<meta property="og:title" content="Claude Code e Codex: uno scrive, l’altro verifica"><meta property="og:description" content="Come usare Claude Code e Codex in ruoli distinti: piano, implementazione, revisione, test e decisione umana. Con un esempio Python riproducibile.">
+<meta property="og:url" content="https://chilofa.net/claude-code-codex-uno-scrive-altro-verifica.html"><meta property="og:image" content="https://chilofa.net/documenti/CHILOFA_AI_LAB_Copertina_Instagram.png">
+<meta property="og:image:alt" content="Claude Code e Codex. L’ultima parola resta umana.">
+<style>*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:#080808;color:#f5f5f5;font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:1.75}a{color:#ffd400;text-underline-offset:4px}a:hover{text-decoration-thickness:2px}a:focus-visible{outline:3px solid #ffd400;outline-offset:5px}nav{padding:22px max(24px,calc((100vw - 1100px)/2));display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;border-bottom:1px solid #4b410b}.logo{font-size:24px;font-weight:800;text-decoration:none;color:#f5f5f5}.logo span{color:#ffd400}.skip{position:absolute;left:16px;top:-80px;background:#ffd400;color:#111;padding:10px;z-index:5}.skip:focus{top:10px}main{max-width:860px;margin:auto;padding:65px 26px 50px}.eyebrow{color:#ffd400;font-size:14px;font-weight:bold;letter-spacing:2px}h1{font-size:clamp(34px,5vw,55px);line-height:1.13;letter-spacing:-1px;margin:18px 0 24px}h2{color:#ffd400;font-size:28px;line-height:1.3;margin:52px 0 20px}h3{font-size:22px;line-height:1.4;margin:32px 0 12px}p{margin:0 0 22px}.intro{font-size:22px;color:#ddd;line-height:1.5}.meta,.note{color:#bbb;font-size:15px}.meta{margin:24px 0 32px}.contents{padding:22px 26px;background:#111;border:1px solid #4b410b;border-radius:12px;margin:32px 0 46px}.contents summary{cursor:pointer;color:#ffd400;font-weight:bold}.contents ul{padding-left:22px;margin-bottom:0}.contents li{margin:6px 0}.ref{font-size:.85em}.download{padding:30px;background:#16150d;border:1px solid #776619;border-radius:14px;margin:50px 0}.download h2{margin-top:0}.actions{display:flex;gap:14px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;background:#ffd400;color:#111;border:1px solid #ffd400;border-radius:7px;padding:13px 20px;font-weight:bold;text-decoration:none;min-height:48px}.btn.secondary{background:transparent;color:#ffd400}.btn:hover{background:#ffe45c;color:#111}.download .note{margin:20px 0 0}.sources{border-top:1px solid #393939}.sources li{margin-bottom:22px;font-size:16px;overflow-wrap:anywhere}footer{padding:26px;border-top:1px solid #4b410b;text-align:center;color:#aaa;font-size:14px}@media(max-width:540px){body{font-size:17px}main{padding:38px 22px}nav{padding:18px 22px;font-size:15px}h2{font-size:25px}.intro{font-size:20px}.download{padding:23px}.actions{flex-direction:column}.btn{width:100%}.contents{padding:18px 22px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.cover{display:block;width:min(100%,360px);height:auto;margin:22px 0 0;border-radius:12px}blockquote{margin:24px 0;padding:12px 20px;border-left:3px solid #ffd400;background:#111}blockquote p:last-child{margin-bottom:0}table{width:100%;border-collapse:collapse;table-layout:fixed;margin:18px 0 24px}th,td{text-align:left;vertical-align:top;padding:8px;border:1px solid #6c5a17;overflow-wrap:anywhere}th{background:#24210f}code{overflow-wrap:anywhere}.meta a{font-weight:bold}.blank{display:block;width:min(100%,36ch);height:.55rem;border-bottom:1px dotted #bbaa4c;margin:0 0 .45rem}</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Code e Codex: uno scrive, l’altro verifica", "description": "Come usare Claude Code e Codex in ruoli distinti: piano, implementazione, revisione, test e decisione umana. Con un esempio Python riproducibile.", "inLanguage": "it", "articleSection": "AI LAB", "mainEntityOfPage": "https://chilofa.net/claude-code-codex-uno-scrive-altro-verifica.html", "image": "https://chilofa.net/documenti/CHILOFA_AI_LAB_Copertina_Instagram.png", "publisher": {"@type": "Organization", "name": "CHILOFA.NET"}}</script></head>
+<body><a class="skip" href="#articolo">Vai all’articolo</a>
+<nav aria-label="Navigazione principale"><a class="logo" href="index.html">CHILOFA<span>.NET</span></a><a href="ailab.html">← Torna ad AI LAB</a></nav>
+<main id="articolo" tabindex="-1"><article>
+<header><p class="eyebrow">AI LAB / METODI E WORKFLOW</p><h1>Claude Code e Codex: uno scrive, l’altro verifica</h1>
+<p class="meta">Guida V1.1 · <a href="#risorse-scaricabili">Vai ai download</a></p></header>
+<p class="intro"><em>Come provare un flusso a due agenti su una modifica piccola, senza confondere il giudizio del revisore con la prova che il codice funzioni.</em></p>
+<blockquote>
+<p><strong>Verificato:</strong> nel laboratorio Python, 5 test superati e 2 fallimenti attesi sulla variante difettosa. <strong>Da sperimentare:</strong> il flusso Claude Code ↔︎ Codex non è stato eseguito con i due agenti.</p>
+</blockquote>
+<h2 id="perché-partire-da-una-modifica-piccola">Perché partire da una modifica piccola</h2>
+<p>Immagina di chiedere a un agente di aggiungere un filtro a un elenco. La schermata mostra le due righe giuste, ma il totale in alto dice tre. A un’occhiata veloce, potresti approvare il lavoro. Un test scritto prima della modifica avrebbe invece una risposta precisa: la lista contiene due righe e il totale deve essere due.</p>
+<p>È su un problema così che vale la pena provare Claude Code e Codex insieme. Claude Code può ragionare sulla struttura di un progetto, proporre modifiche, intervenire sui file ed eseguire comandi nei limiti dei permessi [1–2]. Codex può esaminare le modifiche: nella CLI il comando <code>/review</code> apre una revisione delle modifiche [3]. Qui li usiamo in sessioni separate, con ruoli assegnati da una persona. Il passaggio di consegne è manuale e non richiede un collegamento diretto tra i due strumenti. <strong>I ruoli sono invertibili:</strong> Codex può progettare e implementare, Claude Code può rivedere, con gli stessi criteri e test fissati prima.</p>
+<h3 id="il-flusso-in-cinque-passaggi">Il flusso in cinque passaggi</h3>
+<ol type="1">
+<li><strong>Fissa i criteri.</strong> Prima dei prompt, scrivi l’output atteso, i casi limite, i file ammessi e i controlli che la modifica deve superare.</li>
+<li><strong>Claude Code propone.</strong> Chiedi un piano e i relativi test, senza modifiche. Il piano deve lasciare espliciti vincoli, dubbi e alternative.</li>
+<li><strong>Codex contesta il piano.</strong> Dagli specifica e piano; chiedi il caso concreto in cui la proposta fallirebbe. La persona decide come procedere.</li>
+<li><strong>Claude Code implementa.</strong> Solo sulla copia di lavoro, modifica il minimo indispensabile. Restituisce differenze, output dei test e aspetti non verificati.</li>
+<li><strong>Codex rivede; la persona decide.</strong> In una sessione pulita, fornisci prima requisiti, diff e casi attesi, senza la conclusione dell’altro agente. Dopo eventuali correzioni, riesegui i test e decidi tu se accettare la modifica.</li>
+</ol>
+<h2 id="laboratorio">Il filtro che sembra funzionare</h2>
+<p>Esempio didattico, con dati sintetici. Nessun foglio, contatto, servizio privato o sistema di produzione è coinvolto. Il laboratorio allegato è indipendente dai due prodotti: riproduce il tipo di errore, non simula risposte attribuite agli agenti.</p>
+<table>
+<thead>
+<tr class="header">
+<th scope="col">ID</th>
+<th scope="col">Stato</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td>Da seguire</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td>Da valutare</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td>Da seguire</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Richiesta:</strong> filtrare per stato, mantenere l’ordine delle righe, non modificare l’input. Il totale deve contare tutte le righe filtrate. Uno stato ammesso senza corrispondenze restituisce lista vuota e zero. Uno stato sconosciuto è segnalato come errore, non trasformato silenziosamente in un risultato vuoto.</p>
+<p><strong>Controesempio:</strong> chiedi «Da seguire». La variante difettosa restituisce A e C, ma conta le tre righe iniziali. Un controllo che guarda solo gli ID passa. Il controllo combinato fallisce: si aspetta A e C <strong>e</strong> totale 2. La correzione è calcolare il totale a partire dalla lista filtrata.</p>
+<h3 id="provalo-sulla-tua-macchina">Provalo sulla tua macchina</h3>
+<p>Estrai il laboratorio in una cartella separata. Serve Python 3; non occorrono account, dipendenze esterne o accesso a servizi online. Segui i comandi del README: avvia i test sul caso corretto e, separatamente, sul caso difettoso. Il fallimento del caso difettoso è atteso: mostra che il controllo distingue le due versioni. Nella verifica del pacchetto allegato: 5 test superati sulla versione corretta; 2 fallimenti previsti sulla candidata (conteggio filtrato e zero risultati).</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th scope="col">Controllo</th>
+<th scope="col">Risultato atteso</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Filtro «Da seguire»</td>
+<td>IDs A, C nell’ordine iniziale; totale 2</td>
+</tr>
+<tr class="even">
+<td>Stato ammesso senza righe</td>
+<td>Lista vuota; totale 0</td>
+</tr>
+<tr class="odd">
+<td>Stato sconosciuto</td>
+<td>Errore esplicito</td>
+</tr>
+<tr class="even">
+<td>Dati iniziali</td>
+<td>Le tre righe dell’input non cambiano</td>
+</tr>
+<tr class="odd">
+<td>Variante difettosa</td>
+<td>Gli ID sono corretti; il test sul totale fallisce</td>
+</tr>
+</tbody>
+</table>
+<p>Per confrontare il revisore con l’evidenza, consegnagli solo la specifica e la differenza di codice, poi chiedigli di indicare prima il caso che prova la sua osservazione. Conserva l’output dei test come riscontro separato: «mi sembra corretto» non è un esito di test.</p>
+<h2 id="prompt">Prompt da copiare</h2>
+<h3 id="claude-code-progetto-e-implementazione-in-due-tempi">1 / Claude Code: progetto e implementazione in due tempi</h3>
+<blockquote>
+<p><strong>Prima del via libera:</strong> leggi la specifica e i file pertinenti. Non modificare file. Proponi un piano breve: cosa cambia, cosa resta invariato, quali casi possono fallire e quali test li distinguono. Segnala le assunzioni senza colmare autonomamente le ambiguità.</p>
+</blockquote>
+<blockquote>
+<p><strong>Dopo il via libera:</strong> implementa solo il piano approvato nella copia di lavoro. Non toccare altri file, configurazioni o servizi. Non rimuovere o indebolire i controlli concordati. Restituisci file modificati, comandi effettivamente eseguiti, esiti e verifiche che non hai potuto eseguire.</p>
+</blockquote>
+<h3 id="codex-revisione-con-un-controesempio">2 / Codex: revisione con un controesempio</h3>
+<blockquote>
+<p>Esamina questa specifica e il piano o il diff allegato, in sola lettura. Non correggere tu il codice. Per ogni problema indica: criterio violato, punto del piano o file/riga, esempio minimo riproducibile, esito atteso ed esito osservato o previsto. Distingui ciò che hai verificato da ciò che ipotizzi. Se non trovi problemi, indica cosa hai effettivamente controllato e cosa resta scoperto.</p>
+</blockquote>
+<h3 id="approvazione-cinque-domande-prima-di-accettare">3 / Approvazione: cinque domande prima di accettare</h3>
+<ul>
+<li>Il diff rispetta perimetro e criteri approvati?</li>
+<li>I test concordati prima del lavoro sono ancora integri?</li>
+<li>I casi limite hanno un esito osservato, non solo dichiarato?</li>
+<li>I rilievi del revisore sono riproducibili o segnati come non verificati?</li>
+<li>La persona responsabile ha deciso esplicitamente che cosa accettare?</li>
+</ul>
+<h3 id="scheda-di-passaggio-di-consegne">Scheda di passaggio di consegne</h3>
+<ul>
+<li><strong>Obiettivo e versione di partenza:</strong> <span class="blank" aria-hidden="true"></span></li>
+<li><strong>File ammessi e casi attesi:</strong> <span class="blank" aria-hidden="true"></span></li>
+<li><strong>Diff, comandi e risultati:</strong> <span class="blank" aria-hidden="true"></span></li>
+<li><strong>Rilievi aperti e decisione motivata:</strong> <span class="blank" aria-hidden="true"></span></li>
+</ul>
+<h2 id="limiti">Dove conviene. Dove no.</h2>
+<p><strong>Vantaggio da verificare.</strong> Separare chi implementa da chi cerca i casi che fanno fallire la modifica può far emergere regressioni che il primo passaggio non considerava. Può anche rendere più facile ricostruire perché una scelta è stata accettata. È una ragione per fare il test, non una promessa di qualità.</p>
+<p><strong>Costi e limiti.</strong> Il secondo passaggio richiede contesto, tempo e potenzialmente altri consumi di utilizzo. Due modelli possono condividere lo stesso errore e concordare su una specifica sbagliata. Se la verifica è già automatica, economica e copre bene una modifica banale, un secondo agente può aggiungere più lavoro che valore. Non affidare la protezione di segreti o dati privati a un semplice prompt: escludili dalla copia che consegni e configura i permessi minimi necessari [2, 4]. Tieni scrittura, integrazione e pubblicazione sotto controllo umano.</p>
+<p><strong>Come misurarlo.</strong> Prendi due modifiche piccole e comparabili. Usa gli stessi criteri e test fissati prima; per ciascuna confronta un flusso semplice con un flusso a due agenti, partendo da copie isolate della stessa versione. Alterna l’ordine delle prove, se puoi, e annota minuti di lavoro umano, correzioni dopo i test, problemi reali riproducibili e falsi allarmi. Bastano pochi casi per trovare attriti; non bastano per proclamare quale modello sia migliore in generale.</p>
+<p><strong>Quando salire di livello.</strong> Parti dal passaggio manuale. Un repository condiviso con rami separati e revisione controllata viene dopo, se ti serve tracciare il flusso. L’orchestrazione automatica ha senso solo quando criteri, permessi, revisione e gestione degli errori sono stabili. Non servono per riprodurre questo esempio.</p>
+<h3 id="fonti-ufficiali-e-risorse-complementari">Fonti ufficiali e risorse complementari</h3>
+<ol type="1">
+<li><a href="https://code.claude.com/docs/en/how-claude-code-works">Anthropic · Come funziona Claude Code</a></li>
+<li><a href="https://code.claude.com/docs/en/permissions">Anthropic · Permessi di Claude Code</a></li>
+<li><a href="https://learn.chatgpt.com/docs/codex/cli">OpenAI · Codex CLI e comandi di revisione</a></li>
+<li><a href="https://learn.chatgpt.com/docs/permissions">OpenAI · Sicurezza e permessi in Codex</a></li>
+<li><a href="https://code.claude.com/docs/en/quickstart">Anthropic · Primi passi con Claude Code</a></li>
+<li><a href="https://learn.chatgpt.com/docs/quickstart">OpenAI · Primi passi con Codex</a></li>
+<li><a href="https://chilofa.net/agenti-ai-verificare-risultati.html">AI LAB · Agenti AI: cinque controlli per verificare i risultati</a> · Per la verifica generale dei workflow, già pubblicato separatamente.</li>
+</ol>
+<p><em>Fonti consultate il 2 dicembre 2026. Le funzioni dei prodotti sono documentate nelle fonti ufficiali. Il metodo a due agenti è una proposta editoriale; i test del laboratorio riguardano il codice dell’esempio, non la qualità comparativa di Claude Code e Codex.</em></p>
+
+<aside class="download" aria-labelledby="risorse-scaricabili"><h2 id="risorse-scaricabili">Prova il laboratorio</h2>
+<div class="actions"><a class="btn" href="documenti/CHILOFA_AI_LAB_Claude_Code_e_Codex_V1.1.pdf" download>Scarica il PDF</a><a class="btn secondary" href="documenti/CHILOFA_AI_LAB_Laboratorio_Python.zip" download>Scarica il laboratorio Python</a></div>
+<p class="note">Dati fittizi, nessuna dipendenza esterna. Il pacchetto contiene file Python, test e istruzioni.</p></aside>
+<img class="cover" src="documenti/CHILOFA_AI_LAB_Copertina_Instagram.png" alt="Proposta, revisione, decisione. L’ultima parola resta umana." width="1080" height="1350" loading="lazy" decoding="async">
+</article></main><footer><a href="ailab.html">CHILOFA.NET · AI LAB</a></footer>
+</body></html>
